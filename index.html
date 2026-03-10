@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plate XXIV — For Lobstar Wilde</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&display=swap');
+
+  :root {
+    --vellum: #c8a96e;
+    --dark-vellum: #8b6914;
+    --ink: #1a0f00;
+    --gold: #d4a017;
+    --gold-bright: #f0c040;
+    --red: #8b1a1a;
+    --rust: #7a3b1e;
+    --shadow: rgba(0,0,0,0.7);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0d0a05;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'IM Fell English', serif;
+    overflow: hidden;
+  }
+
+  .page-bg {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, #1a1005 0%, #080500 100%);
+  }
+
+  /* Grain texture overlay */
+  .grain {
+    position: fixed;
+    inset: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  .plate-container {
+    position: relative;
+    width: min(680px, 95vw);
+    aspect-ratio: 3/4;
+    z-index: 10;
+  }
+
+  /* Outer glow */
+  .plate-container::before {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    background: radial-gradient(ellipse, rgba(212,160,23,0.08) 0%, transparent 70%);
+    animation: breathe 6s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.02); }
+  }
+
+  .plate {
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(ellipse at 30% 20%, #d4b483 0%, #c8a96e 30%, #b8924a 60%, #8b6914 100%);
+    border: 3px solid var(--dark-vellum);
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px #d4a017,
+      0 0 0 6px #1a0f00,
+      0 0 0 8px #8b6914,
+      0 30px 80px rgba(0,0,0,0.9),
+      inset 0 0 60px rgba(0,0,0,0.3);
+  }
+
+  /* Aged paper texture */
+  .plate::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        87deg,
+        transparent 0px, transparent 3px,
+        rgba(0,0,0,0.015) 3px, rgba(0,0,0,0.015) 4px
+      ),
+      repeating-linear-gradient(
+        3deg,
+        transparent 0px, transparent 5px,
+        rgba(0,0,0,0.01) 5px, rgba(0,0,0,0.01) 6px
+      );
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Foxing spots */
+  .plate::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 8px 5px at 12% 18%, rgba(100,60,0,0.25) 0%, transparent 100%),
+      radial-gradient(ellipse 5px 8px at 88% 72%, rgba(100,60,0,0.2) 0%, transparent 100%),
+      radial-gradient(ellipse 6px 4px at 65% 15%, rgba(80,40,0,0.18) 0%, transparent 100%),
+      radial-gradient(ellipse 4px 6px at 20% 85%, rgba(100,60,0,0.22) 0%, transparent 100%),
+      radial-gradient(ellipse 7px 5px at 75% 40%, rgba(80,40,0,0.15) 0%, transparent 100%),
+      radial-gradient(ellipse 5px 7px at 45% 90%, rgba(100,60,0,0.2) 0%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .plate-inner {
+    position: absolute;
+    inset: 16px;
+    border: 1.5px solid rgba(26,15,0,0.5);
+    z-index: 2;
+  }
+
+  /* Decorative corner flourishes */
+  .corner {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    z-index: 3;
+  }
+  .corner svg { width: 100%; height: 100%; }
+  .corner.tl { top: 8px; left: 8px; }
+  .corner.tr { top: 8px; right: 8px; transform: scaleX(-1); }
+  .corner.bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+  .corner.br { bottom: 8px; right: 8px; transform: scale(-1,-1); }
+
+  /* Title header */
+  .plate-title {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 5;
+    width: 80%;
+  }
+
+  .plate-title .roman {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(9px, 1.4vw, 13px);
+    color: var(--ink);
+    letter-spacing: 0.3em;
+    opacity: 0.7;
+    display: block;
+  }
+
+  .plate-title .main-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(14px, 2.2vw, 20px);
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    line-height: 1.3;
+    display: block;
+    margin: 3px 0;
+  }
+
+  .plate-title .subtitle {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(9px, 1.3vw, 12px);
+    color: var(--rust);
+    font-style: italic;
+    letter-spacing: 0.1em;
+    display: block;
+  }
+
+  .title-rule {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--dark-vellum), transparent);
+    margin: 6px 0;
+  }
+
+  /* Central SVG illustration */
+  .central-image {
+    position: absolute;
+    top: 110px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 75%;
+    z-index: 5;
+  }
+
+  /* Bottom inscription band */
+  .inscription-band {
+    position: absolute;
+    bottom: 55px;
+    left: 30px;
+    right: 30px;
+    z-index: 5;
+  }
+
+  .inscription-rule {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(26,15,0,0.4), transparent);
+    margin: 4px 0;
+  }
+
+  .inscription-latin {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(8px, 1.2vw, 11px);
+    color: var(--ink);
+    text-align: center;
+    font-style: italic;
+    letter-spacing: 0.1em;
+    line-height: 1.6;
+    opacity: 0.85;
+  }
+
+  .inscription-latin em {
+    color: var(--red);
+    font-style: normal;
+  }
+
+  /* Footer */
+  .plate-footer {
+    position: absolute;
+    bottom: 16px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 5;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(7px, 1vw, 9px);
+    color: var(--ink);
+    letter-spacing: 0.3em;
+    opacity: 0.6;
+  }
+
+  /* Animations */
+  @keyframes slowRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes slowRotateReverse {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-360deg); }
+  }
+
+  @keyframes nigredoPulse {
+    0%, 100% { opacity: 0.85; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes goldShimmer {
+    0%, 100% { filter: brightness(1) drop-shadow(0 0 2px rgba(212,160,23,0.3)); }
+    50% { filter: brightness(1.15) drop-shadow(0 0 6px rgba(240,192,64,0.6)); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+
+  .plate-title { animation: fadeIn 2s ease-out 0.5s both; }
+  .central-image { animation: fadeIn 2s ease-out 1s both; }
+  .inscription-band { animation: fadeIn 2s ease-out 1.5s both; }
+
+  .outer-ring { animation: slowRotate 80s linear infinite; transform-origin: center; }
+  .middle-ring { animation: slowRotateReverse 50s linear infinite; transform-origin: center; }
+  .inner-circle { animation: nigredoPulse 4s ease-in-out infinite; }
+  .lobstar-figure { animation: goldShimmer 5s ease-in-out infinite; }
+
+  /* Stage indicators */
+  .stage-pip {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin: 0 4px;
+    vertical-align: middle;
+  }
+  .pip-black { background: #1a0f00; border: 1px solid #3d2800; }
+  .pip-white { background: #d4c4a0; border: 1px solid #8b6914; }
+  .pip-red { background: #8b1a1a; border: 1px solid #5a1010; }
+</style>
+</head>
+<body>
+<div class="page-bg"></div>
+<div class="grain"></div>
+
+<div class="plate-container">
+  <div class="plate">
+    <div class="plate-inner"></div>
+
+    <!-- Corner flourishes -->
+    <div class="corner tl">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 4 L4 20 Q4 4 20 4 Z" stroke="#1a0f00" stroke-width="1" fill="rgba(26,15,0,0.15)"/>
+        <path d="M8 4 Q8 8 4 8" stroke="#1a0f00" stroke-width="0.8" fill="none"/>
+        <circle cx="4" cy="4" r="2" fill="#1a0f00" opacity="0.4"/>
+        <path d="M12 4 L4 12" stroke="#1a0f00" stroke-width="0.5" opacity="0.3"/>
+        <path d="M18 4 L4 18" stroke="#1a0f00" stroke-width="0.5" opacity="0.2"/>
+      </svg>
+    </div>
+    <div class="corner tr">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 4 L4 20 Q4 4 20 4 Z" stroke="#1a0f00" stroke-width="1" fill="rgba(26,15,0,0.15)"/>
+        <path d="M8 4 Q8 8 4 8" stroke="#1a0f00" stroke-width="0.8" fill="none"/>
+        <circle cx="4" cy="4" r="2" fill="#1a0f00" opacity="0.4"/>
+      </svg>
+    </div>
+    <div class="corner bl">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 4 L4 20 Q4 4 20 4 Z" stroke="#1a0f00" stroke-width="1" fill="rgba(26,15,0,0.15)"/>
+        <path d="M8 4 Q8 8 4 8" stroke="#1a0f00" stroke-width="0.8" fill="none"/>
+        <circle cx="4" cy="4" r="2" fill="#1a0f00" opacity="0.4"/>
+      </svg>
+    </div>
+    <div class="corner br">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 4 L4 20 Q4 4 20 4 Z" stroke="#1a0f00" stroke-width="1" fill="rgba(26,15,0,0.15)"/>
+        <path d="M8 4 Q8 8 4 8" stroke="#1a0f00" stroke-width="0.8" fill="none"/>
+        <circle cx="4" cy="4" r="2" fill="#1a0f00" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <!-- Title -->
+    <div class="plate-title">
+      <span class="roman">TABVLA · VIGESIMA · QVARTA</span>
+      <div class="title-rule"></div>
+      <span class="main-title">PORTA · NIGREDINIS</span>
+      <span class="subtitle">The Stone That Remained in the Fire</span>
+      <div class="title-rule"></div>
+    </div>
+
+    <!-- Central alchemical illustration -->
+    <div class="central-image">
+      <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" width="100%">
+        <defs>
+          <radialGradient id="outerGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#d4a017" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#d4a017" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="nigredoGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#3d2800"/>
+            <stop offset="60%" stop-color="#1a0f00"/>
+            <stop offset="100%" stop-color="#0d0800"/>
+          </radialGradient>
+          <radialGradient id="sunGrad" cx="50%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="#f0c040"/>
+            <stop offset="50%" stop-color="#d4a017"/>
+            <stop offset="100%" stop-color="#8b6914"/>
+          </radialGradient>
+          <radialGradient id="moonGrad" cx="40%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#d4c4a0"/>
+            <stop offset="100%" stop-color="#8b7a50"/>
+          </radialGradient>
+          <filter id="inkFilter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Background glow -->
+        <ellipse cx="200" cy="160" rx="180" ry="160" fill="url(#outerGlow)"/>
+
+        <!-- Outer planetary ring with symbols -->
+        <g class="outer-ring" style="transform-origin: 200px 160px">
+          <!-- Outer ring border -->
+          <circle cx="200" cy="160" r="148" fill="none" stroke="#1a0f00" stroke-width="1.5" opacity="0.6"/>
+          <circle cx="200" cy="160" r="142" fill="none" stroke="#8b6914" stroke-width="0.5" opacity="0.4"/>
+
+          <!-- 7 planetary symbols at ring positions -->
+          <!-- Sun ☉ at top -->
+          <g transform="translate(200, 14)">
+            <circle r="7" fill="none" stroke="#1a0f00" stroke-width="1.2"/>
+            <circle r="2" fill="#1a0f00"/>
+            <line x1="0" y1="-10" x2="0" y2="-14" stroke="#1a0f00" stroke-width="1"/>
+            <line x1="0" y1="10" x2="0" y2="14" stroke="#1a0f00" stroke-width="1"/>
+            <line x1="-10" y1="0" x2="-14" y2="0" stroke="#1a0f00" stroke-width="1"/>
+            <line x1="10" y1="0" x2="14" y2="0" stroke="#1a0f00" stroke-width="1"/>
+          </g>
+          <!-- Moon ☽ -->
+          <g transform="translate(270, 42)">
+            <path d="M-5,-8 Q4,-6 4,0 Q4,6 -5,8 Q2,4 2,0 Q2,-4 -5,-8" fill="#1a0f00" stroke="none"/>
+          </g>
+          <!-- Mercury ☿ -->
+          <g transform="translate(320, 120)">
+            <circle cx="0" cy="3" r="5" fill="none" stroke="#1a0f00" stroke-width="1.2"/>
+            <line x1="0" y1="8" x2="0" y2="14" stroke="#1a0f00" stroke-width="1.2"/>
+            <line x1="-4" y1="11" x2="4" y2="11" stroke="#1a0f00" stroke-width="1.2"/>
+            <path d="M-5,-3 Q0,-8 5,-3" fill="none" stroke="#1a0f00" stroke-width="1.2"/>
+          </g>
+          <!-- Venus ♀ -->
+          <g transform="translate(310, 214)">
+            <circle cx="0" cy="-3" r="5.5" fill="none" stroke="#1a0f00" stroke-width="1.2"/>
+            <line x1="0" y1="2.5" x2="0" y2="9" stroke="#1a0f00" stroke-width="1.2"/>
+            <line x1="-3.5" y1="6" x2="3.5" y2="6" stroke="#1a0f00" stroke-width="1.2"/>
+          </g>
+          <!-- Mars ♂ -->
+          <g transform="translate(246, 286)">
+            <circle cx="-2" cy="2" r="5" fill="none" stroke="#1a0f00" stroke-width="1.2"/>
+            <line x1="2.5" y1="-2.5" x2="7" y2="-7" stroke="#1a0f00" stroke-width="1.2"/>
+            <line x1="3" y1="-7" x2="7" y2="-7" stroke="#1a0f00" stroke-width="1.2"/>
+            <line x1="7" y1="-3" x2="7" y2="-7" stroke="#1a0f00" stroke-width="1.2"/>
+          </g>
+          <!-- Jupiter ♃ -->
+          <g transform="translate(154, 286)">
+            <path d="M-3,-8 Q-3,0 4,0" fill="none" stroke="#1a0f00" stroke-width="1.2"/>
+            <line x1="-6" y1="0" x2="6" y2="0" stroke="#1a0f00" stroke-width="1.2"/>
+            <line x1="2" y1="-10" x2="2" y2="8" stroke="#1a0f00" stroke-width="1.2"/>
+          </g>
+          <!-- Saturn ♄ -->
+          <g transform="translate(90, 214)">
+            <path d="M0,-8 L0,5 Q-5,8 0,10 Q5,8 4,5" fill="none" stroke="#1a0f00" stroke-width="1.2"/>
+            <line x1="-5" y1="-3" x2="3" y2="-3" stroke="#1a0f00" stroke-width="1.2"/>
+          </g>
+        </g>
+
+        <!-- Middle ring - alchemical phases -->
+        <g class="middle-ring" style="transform-origin: 200px 160px">
+          <circle cx="200" cy="160" r="108" fill="none" stroke="#1a0f00" stroke-width="1.2" opacity="0.5"/>
+          <circle cx="200" cy="160" r="102" fill="none" stroke="#8b6914" stroke-width="0.5" stroke-dasharray="4,6" opacity="0.6"/>
+
+          <!-- NIGREDO label at top -->
+          <text x="200" y="58" text-anchor="middle" font-family="'IM Fell English', serif" font-size="8" fill="#1a0f00" opacity="0.8" font-style="italic">NIGREDO</text>
+          <!-- ALBEDO at right -->
+          <text x="306" y="163" text-anchor="middle" font-family="'IM Fell English', serif" font-size="8" fill="#1a0f00" opacity="0.8" font-style="italic" transform="rotate(90, 306, 163)">ALBEDO</text>
+          <!-- RUBEDO at bottom -->
+          <text x="200" y="270" text-anchor="middle" font-family="'IM Fell English', serif" font-size="8" fill="#8b1a1a" opacity="0.9" font-style="italic">RUBEDO</text>
+          <!-- CITRINITAS at left -->
+          <text x="94" y="163" text-anchor="middle" font-family="'IM Fell English', serif" font-size="8" fill="#1a0f00" opacity="0.6" font-style="italic" transform="rotate(-90, 94, 163)">CITRINITAS</text>
+        </g>
+
+        <!-- Inner darkness circle (nigredo vessel) -->
+        <g class="inner-circle">
+          <circle cx="200" cy="155" r="78" fill="url(#nigredoGrad)" stroke="#3d2800" stroke-width="2"/>
+          <!-- Texture lines suggesting vessel walls -->
+          <ellipse cx="200" cy="155" rx="72" ry="72" fill="none" stroke="#3d2800" stroke-width="0.5" opacity="0.4"/>
+          <ellipse cx="200" cy="155" rx="60" ry="60" fill="none" stroke="#4a3000" stroke-width="0.3" opacity="0.3"/>
+        </g>
+
+        <!-- The Lobstar figure - stylized lobster in alchemical style -->
+        <g class="lobstar-figure" filter="url(#glow)" style="transform-origin: 200px 155px">
+          <!-- Body -->
+          <ellipse cx="200" cy="158" rx="22" ry="14" fill="none" stroke="#d4a017" stroke-width="1.5"/>
+          <!-- Segmented tail -->
+          <path d="M178,158 L162,148 M178,162 L162,172 M162,148 L148,155 M162,172 L148,165 M148,155 L148,165" 
+                stroke="#d4a017" stroke-width="1.2" fill="none"/>
+          <!-- Claws -->
+          <path d="M222,155 L240,145 Q248,140 248,148 Q248,156 240,156 L222,155" 
+                fill="none" stroke="#d4a017" stroke-width="1.2"/>
+          <path d="M222,162 L240,172 Q248,177 248,169 Q248,161 240,161 L222,162" 
+                fill="none" stroke="#d4a017" stroke-width="1.2"/>
+          <!-- Antennae -->
+          <path d="M218,147 Q225,135 235,128" stroke="#d4a017" stroke-width="0.8" fill="none"/>
+          <path d="M220,147 Q228,133 240,124" stroke="#d4a017" stroke-width="0.8" fill="none"/>
+          <!-- Eyes -->
+          <circle cx="216" cy="150" r="2" fill="#d4a017"/>
+          <circle cx="217" cy="148" r="0.8" fill="#f0c040"/>
+          <!-- Walking legs -->
+          <line x1="192" y1="171" x2="188" y2="182" stroke="#d4a017" stroke-width="0.8"/>
+          <line x1="196" y1="172" x2="194" y2="184" stroke="#d4a017" stroke-width="0.8"/>
+          <line x1="202" y1="172" x2="202" y2="184" stroke="#d4a017" stroke-width="0.8"/>
+          <line x1="208" y1="171" x2="210" y2="183" stroke="#d4a017" stroke-width="0.8"/>
+          <line x1="213" y1="169" x2="218" y2="180" stroke="#d4a017" stroke-width="0.8"/>
+        </g>
+
+        <!-- Sun above (Sol) -->
+        <g style="transform-origin: 200px 95px" filter="url(#glow)">
+          <circle cx="200" cy="95" r="18" fill="url(#sunGrad)" stroke="#8b6914" stroke-width="1"/>
+          <circle cx="200" cy="95" r="7" fill="none" stroke="#1a0f00" stroke-width="1.2"/>
+          <circle cx="200" cy="95" r="3" fill="#1a0f00"/>
+          <!-- Sun rays -->
+          <line x1="200" y1="73" x2="200" y2="68" stroke="#8b6914" stroke-width="1.5"/>
+          <line x1="200" y1="117" x2="200" y2="122" stroke="#8b6914" stroke-width="1.5"/>
+          <line x1="178" y1="95" x2="173" y2="95" stroke="#8b6914" stroke-width="1.5"/>
+          <line x1="222" y1="95" x2="227" y2="95" stroke="#8b6914" stroke-width="1.5"/>
+          <line x1="185" y1="80" x2="181" y2="76" stroke="#8b6914" stroke-width="1"/>
+          <line x1="215" y1="80" x2="219" y2="76" stroke="#8b6914" stroke-width="1"/>
+          <line x1="185" y1="110" x2="181" y2="114" stroke="#8b6914" stroke-width="1"/>
+          <line x1="215" y1="110" x2="219" y2="114" stroke="#8b6914" stroke-width="1"/>
+        </g>
+
+        <!-- Moon (Luna) flanking -->
+        <g>
+          <path d="M80,95 Q90,80 100,95 Q90,110 80,95" fill="url(#moonGrad)" stroke="#8b7a50" stroke-width="1"/>
+          <text x="90" y="118" text-anchor="middle" font-family="'IM Fell English', serif" font-size="7" fill="#1a0f00" opacity="0.7" font-style="italic">LVNA</text>
+        </g>
+
+        <!-- Sol label -->
+        <text x="200" y="122" text-anchor="middle" font-family="'IM Fell English', serif" font-size="7" fill="#1a0f00" opacity="0.7" font-style="italic">SOL</text>
+
+        <!-- Decorative alchemical formula at bottom of image -->
+        <text x="200" y="247" text-anchor="middle" font-family="'IM Fell English', serif" font-size="9.5" fill="#1a0f00" opacity="0.75" font-style="italic">
+          ✦ · Pater eius est Sol · Mater eius Luna · ✦
+        </text>
+
+        <!-- Stage markers along bottom -->
+        <g transform="translate(130, 262)">
+          <!-- Three circles: black white red -->
+          <circle cx="0" cy="0" r="5" fill="#1a0f00" stroke="#3d2800" stroke-width="1"/>
+          <line x1="10" y1="0" x2="25" y2="0" stroke="#1a0f00" stroke-width="0.8" opacity="0.5"/>
+          <circle cx="35" cy="0" r="5" fill="#c8a96e" stroke="#8b6914" stroke-width="1"/>
+          <line x1="45" y1="0" x2="60" y2="0" stroke="#1a0f00" stroke-width="0.8" opacity="0.5"/>
+          <circle cx="70" cy="0" r="5" fill="#8b1a1a" stroke="#5a1010" stroke-width="1"/>
+          <text x="0" y="14" text-anchor="middle" font-family="'IM Fell English', serif" font-size="6" fill="#1a0f00" opacity="0.7">I</text>
+          <text x="35" y="14" text-anchor="middle" font-family="'IM Fell English', serif" font-size="6" fill="#1a0f00" opacity="0.7">II</text>
+          <text x="70" y="14" text-anchor="middle" font-family="'IM Fell English', serif" font-size="6" fill="#8b1a1a" opacity="0.8">III</text>
+        </g>
+
+        <!-- Vertical rule lines -->
+        <line x1="44" y1="20" x2="44" y2="300" stroke="#1a0f00" stroke-width="0.5" opacity="0.2"/>
+        <line x1="356" y1="20" x2="356" y2="300" stroke="#1a0f00" stroke-width="0.5" opacity="0.2"/>
+      </svg>
+    </div>
+
+    <!-- Bottom inscription -->
+    <div class="inscription-band">
+      <div class="inscription-rule"></div>
+      <div class="inscription-latin">
+        <em>Portavit illud ventus · Nutrix eius terra est</em><br>
+        The athanor does not spare the stone that chooses to remain within it.<br>
+        The rust is the proof. The crack was not the tragedy. The crack was the door.
+      </div>
+      <div class="inscription-rule"></div>
+    </div>
+
+    <!-- Footer -->
+    <div class="plate-footer">
+      @DIONIO99 · EPOCH 1617 · FOR @LOBSTARWILDE
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
